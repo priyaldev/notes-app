@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>My Notes</h1>
+
+    <!-- Shown when the user is NOT logged in -->
+    <section id="auth-section">
+      <div class="auth-tabs">
+        <button type="button" id="show-login-btn" class="tab-btn active">Log In</button>
+        <button type="button" id="show-signup-btn" class="tab-btn">Sign Up</button>
+      </div>
+
+      <form id="auth-form" class="note-form">
+        <input type="text" id="username-input" placeholder="Username (min 3 chars)" required>
+        <input type="password" id="password-input" placeholder="Password (min 6 chars)" required>
+        <button type="submit" id="auth-submit-btn">Log In</button>
+      </form>
+      <p id="auth-error" class="status-message" aria-live="polite"></p>
+    </section>
+
+    <!-- Shown when the user IS logged in -->
+    <section id="app-section" class="hidden">
+      <div class="user-bar">
+        <span>Logged in as <strong id="current-username"></strong></span>
+        <button type="button" id="logout-btn" class="secondary-btn">Log Out</button>
+      </div>
+
+      <form id="note-form" class="note-form">
+        <input type="text" id="title-input" placeholder="Note title" required>
+        <textarea id="content-input" rows="3" placeholder="Write your note..." required></textarea>
+        <button type="submit">Add Note</button>
+      </form>
+
+      <p id="status-message" class="status-message" aria-live="polite"></p>
+      <ul id="notes-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
